@@ -1,0 +1,48 @@
+{
+  "name": "@sheetal/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "tsx --test src/lib/pagination.test.ts src/lib/auth-security.test.ts src/lib/public-api-url.test.ts src/lib/email.test.ts src/modules/appointments/appointment-email.test.ts src/modules/auth/msg91.test.ts src/modules/auth/social-provider.test.ts src/modules/banners/homepage-promotion.test.ts src/modules/banners/hero-banner.test.ts src/modules/cart/abandonment-worker.test.ts src/modules/checkout/gst.test.ts src/modules/checkout/charges.test.ts src/modules/inventory/low-stock.test.ts src/modules/payments/payment-state.test.ts src/modules/products/product-video.test.ts src/modules/shipping/shiprocket.provider.test.ts src/modules/shipping/shiprocket-tracking.test.ts",
+    "test:integration": "tsx --test src/app.integration.test.ts src/low-stock.integration.test.ts src/similar-products.integration.test.ts src/modules/products/similar-products.database.test.ts src/product-video.integration.test.ts src/cart-reminders.integration.test.ts src/customers.integration.test.ts src/payments-admin.integration.test.ts src/returns-admin.integration.test.ts src/reports.integration.test.ts src/newsletter.integration.test.ts src/reviews.integration.test.ts src/shipping.integration.test.ts src/mobile-auth.integration.test.ts src/mobile-link.integration.test.ts src/social-auth.integration.test.ts src/staff.integration.test.ts src/email-template.integration.test.ts src/roles.integration.test.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.12.0",
+    "@sheetal/database": "*",
+    "@sheetal/shared": "*",
+    "@sheetal/validation": "*",
+    "oauth4webapi": "3.8.9",
+    "bcryptjs": "3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "2.8.5",
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.1.0",
+    "jose": "6.1.0",
+    "nodemailer": "10.6.7",
+    "pino": "9.7.0",
+    "pino-http": "10.4.0",
+    "sanitize-html": "2.18.2",
+    "sharp": "0.35.6",
+    "swagger-ui-express": "5.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "8.0.2",
+    "@types/sanitize-html": "2.16.2",
+    "@types/swagger-ui-express": "4.1.8",
+    "tsx": "4.23.15"
+  }
+}

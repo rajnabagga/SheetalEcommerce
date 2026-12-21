@@ -1,26 +1,39 @@
 {
-  "name": "sheetal",
+  "name": "ecommerce-platform",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "dev": "concurrently --kill-others-on-fail -n storefront,admin,api -c cyan,magenta,green \"npm run dev:storefront\" \"npm run dev:admin\" \"npm run dev:api\"",
+    "dev:storefront": "npm run dev --workspace @sheetal/storefront",
+    "dev:admin": "npm run dev --workspace @sheetal/admin",
+    "dev:api": "npm run dev --workspace @sheetal/api",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,js,mjs,json,css,md}\" \"packages/**/*.{ts,tsx,js,mjs,json,prisma}\" \"*.{json,md}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,mjs,json,css,md}\" \"packages/**/*.{ts,tsx,js,mjs,json,prisma}\" \"*.{json,md}\"",
+    "db:generate": "npm run generate --workspace @sheetal/database",
+    "db:format": "npm run format --workspace @sheetal/database",
+    "db:validate": "npm run validate --workspace @sheetal/database",
+    "db:migrate": "npm run migrate:dev --workspace @sheetal/database",
+    "db:migrate:deploy": "npm run migrate:deploy --workspace @sheetal/database",
+    "db:seed": "npm run seed --workspace @sheetal/database",
+    "db:studio": "npm run studio --workspace @sheetal/database"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
+    "@eslint/js": "9.39.5",
+    "concurrently": "10.1.0",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.8",
     "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "prettier": "3.10.1",
+    "prisma": "6.12.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
   }
 }

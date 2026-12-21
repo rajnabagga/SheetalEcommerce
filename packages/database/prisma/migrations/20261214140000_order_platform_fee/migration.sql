@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "platform_total" DECIMAL(12,2) NOT NULL DEFAULT 0;

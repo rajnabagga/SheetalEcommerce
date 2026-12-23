@@ -1,6 +1,8 @@
 import localFont from "next/font/local";
 import { Homepage } from "@/components/storefront/homepage";
 
+export const dynamic = "force-dynamic";
+
 const headingFont = localFont({
   src: "./fonts/Belleza-Regular.ttf",
   variable: "--font-home-heading",

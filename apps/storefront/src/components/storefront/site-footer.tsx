@@ -23,6 +23,20 @@ type FooterSettings = {
   bottomText: string;
 };
 
+const legalLinks: FooterLink[] = [
+  { label: "Privacy policy", href: "/privacy-policy" },
+  { label: "Data deletion", href: "/data-deletion" },
+];
+
+export function withRequiredLegalLinks(links: FooterLink[]) {
+  return [
+    ...links,
+    ...legalLinks.filter(
+      (required) => !links.some((link) => !link.hidden && link.href === required.href),
+    ),
+  ];
+}
+
 function FooterLinks({
   links,
   columns = false,
@@ -114,7 +128,7 @@ export function SiteFooter() {
                 <h2 className="font-[var(--font-heading)] text-2xl text-[#f1df9d]">
                   {footer.policiesTitle}
                 </h2>
-                <FooterLinks links={footer.policyLinks} />
+                <FooterLinks links={withRequiredLegalLinks(footer.policyLinks)} />
               </nav>
               <div>
                 <h2 className="text-xl text-[#f1df9d] sm:text-2xl">
@@ -173,6 +187,7 @@ export function SiteFooter() {
                   { label: "Track an order", href: "/track-order" },
                   { label: "Privacy policy", href: "/privacy" },
                   { label: "Terms & conditions", href: "/terms" },
+                  ...legalLinks,
                   {
                     label: "Follow along on Instagram",
                     href: "https://www.instagram.com/",
@@ -183,9 +198,12 @@ export function SiteFooter() {
             </nav>
           </div>
         ) : (
-          <p role="status" className="pb-8 text-sm">
-            Loading footer…
-          </p>
+          <div className="pb-8">
+            <p role="status" className="text-sm">Loading footer…</p>
+            <nav aria-label="Legal information">
+              <FooterLinks links={legalLinks} />
+            </nav>
+          </div>
         )}
       </div>
     </footer>

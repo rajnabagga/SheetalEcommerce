@@ -40,6 +40,10 @@ pages use the live catalog rather than prototype products.
 Category URLs use `/<category-slug>`; old `/category/<category-slug>` links
 redirect to the new address. Storefront page names are reserved for new category
 slugs; existing categories with a conflicting slug retain their old URL.
+The footer links to public `/privacy-policy` and `/data-deletion` pages. Account
+and personal data deletion requests are handled by email, not automatically.
+Categories with either new reserved slug remain accessible under `/category/`;
+the corresponding root URLs now open the legal pages.
 Product URLs use `/<category-slug>/<product-name>` with a unique suffix for
 duplicate names. One active category is chosen consistently; products without a
 usable category keep their `/products/<slug>` address. Product URL slugs remain

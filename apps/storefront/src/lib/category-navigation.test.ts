@@ -10,6 +10,8 @@ test("category links use root paths except for reserved storefront pages", () =>
   assert.equal(categoryTagHref("summer-wear", "tag 1"), "/summer-wear?tag=tag%201");
   assert.equal(categoryHref("cart"), "/category/cart");
   assert.equal(categoryTagHref("checkout", "tag 1"), "/category/checkout?tag=tag%201");
+  assert.equal(categoryHref("privacy-policy"), "/category/privacy-policy");
+  assert.equal(categoryHref("data-deletion"), "/category/data-deletion");
 });
 
 test("all static storefront route and public directory names are reserved", () => {

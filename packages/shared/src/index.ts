@@ -34,8 +34,8 @@ export function resolveApiBaseUrl(value: string | undefined, environment: string
 
 const reservedStorefrontSlugs = new Set([
   "about", "account", "articles", "banners", "cart", "categories", "category",
-  "checkout", "contact", "faq", "forgot-password", "login", "my-account",
-  "newsletter", "pages", "privacy", "products", "register", "reset-password",
+  "checkout", "contact", "data-deletion", "faq", "forgot-password", "login", "my-account",
+  "newsletter", "pages", "privacy", "privacy-policy", "products", "register", "reset-password",
   "search", "staff-invitation", "terms", "track-order", "verify-email", "wishlist",
 ]);
 

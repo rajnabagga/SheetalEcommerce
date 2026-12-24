@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 import { useRef } from "react";
 import { RichTextField } from "@/components/admin/rich-text-field";
 import { prepareImage } from "@/lib/prepare-image";
-import journeyImage from "../../../../storefront/public/banners/about-sbs-model.png";
-import jugniImage from "../../../../storefront/public/banners/hero-jugni.png";
-import sherwaniImage from "../../../../storefront/public/banners/hero-sherwani.png";
+import journeyImage from "./assets/about-sbs-model.png";
+import jugniImage from "./assets/hero-jugni.png";
+import sherwaniImage from "./assets/hero-sherwani.png";
 
 const fieldClass =
   "w-full rounded-lg border border-[#dfe4eb] bg-white px-3 py-2 text-sm text-[#344054]";

@@ -33,6 +33,9 @@ Production domains, providers and the Vercel plan still need to be chosen.
 The repository is an npm workspace; retain the root `package-lock.json`,
 workspace manifests and `packages/` when installing or packaging an app.
 The Next.js configurations already transpile the required shared packages.
+The admin About-page editor bundles its three built-in preview images locally;
+its build does not depend on storefront banner files. Update the admin copies
+when the corresponding storefront defaults change.
 
 | Service | Project root | Build command | Start |
 | --- | --- | --- | --- |
